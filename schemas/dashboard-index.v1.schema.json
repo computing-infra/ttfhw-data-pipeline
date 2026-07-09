@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.ttfhw.dev/dashboard-index.v1.schema.json",
+  "title": "DashboardIndex",
+  "description": "Dashboard entry point generated from normalized reports.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "run_id", "summary", "repos"],
+  "properties": {
+    "schema_version": {
+      "const": "ttfhw.dashboard_index.v1"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "success", "failed", "partial_success"],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "success": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partial_success": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_run": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "repos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/repo_summary"
+      }
+    }
+  },
+  "$defs": {
+    "canonical_status": {
+      "type": "string",
+      "enum": ["success", "failed", "partial_success", "not_run", "skipped", "unknown"]
+    },
+    "repo_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "result", "duration_seconds", "report_url"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "$ref": "#/$defs/canonical_status"
+        },
+        "build_status": {
+          "$ref": "#/$defs/canonical_status"
+        },
+        "test_status": {
+          "$ref": "#/$defs/canonical_status"
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "report_url": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

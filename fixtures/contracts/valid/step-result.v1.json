@@ -1,0 +1,35 @@
+{
+  "schema_version": "ttfhw.step_result.v1",
+  "run_id": "run_20260709_000001",
+  "repo": "ubs-engine",
+  "step": "build",
+  "status": "success",
+  "started_at": "2026-07-09T12:00:00Z",
+  "completed_at": "2026-07-09T12:15:00Z",
+  "duration_seconds": 900,
+  "commands": [
+    {
+      "command": "cmake -S . -B build",
+      "exit_code": 0,
+      "duration_seconds": 120,
+      "log_ref": {
+        "schema_version": "ttfhw.artifact_ref.v1",
+        "type": "log",
+        "name": "cmake.log",
+        "uri": "s3://ttfhw-runs/run_20260709_000001/repos/ubs-engine/artifacts/cmake.log",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "content_type": "text/plain"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "schema_version": "ttfhw.artifact_ref.v1",
+      "type": "log",
+      "name": "build.log",
+      "uri": "s3://ttfhw-runs/run_20260709_000001/repos/ubs-engine/artifacts/build.log",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "content_type": "text/plain"
+    }
+  ]
+}

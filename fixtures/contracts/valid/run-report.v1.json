@@ -1,0 +1,35 @@
+{
+  "schema_version": "ttfhw.run_report.v1",
+  "run_id": "run_20260709_000001",
+  "repo": {
+    "name": "ubs-engine",
+    "url": "https://gitcode.com/openeuler/ubs-engine.git",
+    "ref": "master",
+    "group": "UBSCore"
+  },
+  "result": {
+    "overall": "success",
+    "doc_scan": "success",
+    "static_check": "success",
+    "build": "success",
+    "test": "partial_success",
+    "sample": "not_run"
+  },
+  "duration_seconds": 6000,
+  "steps": {
+    "doc_scan": "success",
+    "static_check": "success",
+    "build": "success",
+    "test": "partial_success"
+  },
+  "artifact_refs": [
+    {
+      "schema_version": "ttfhw.artifact_ref.v1",
+      "type": "report",
+      "name": "ubs-engine.json",
+      "uri": "s3://ttfhw-runs/run_20260709_000001/repos/ubs-engine/report.json",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "content_type": "application/json"
+    }
+  ]
+}

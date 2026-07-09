@@ -1,0 +1,23 @@
+{
+  "schema_version": "ttfhw.run_spec.v1",
+  "run_id": "run_20260709_000001",
+  "repository": {
+    "name": "ubs-engine",
+    "url": "https://gitcode.com/openeuler/ubs-engine.git",
+    "ref": "master",
+    "group": "UBSCore"
+  },
+  "profile": {
+    "steps": ["doc_scan", "static_check", "build", "test"],
+    "timeout_seconds": 14400,
+    "build_ratio": 20
+  },
+  "execution": {
+    "executor": "local-docker",
+    "image": "openeuler/openeuler:latest",
+    "runner_labels": ["linux", "docker"]
+  },
+  "output": {
+    "artifact_base": "s3://ttfhw-runs/run_20260709_000001/"
+  }
+}

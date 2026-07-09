@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.ttfhw.dev/step-result.v1.schema.json",
+  "title": "StepResult",
+  "description": "Factual result for one runner step.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "repo", "step", "status", "started_at"],
+  "properties": {
+    "schema_version": {
+      "const": "ttfhw.step_result.v1"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "repo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "step": {
+      "$ref": "#/$defs/step_name"
+    },
+    "status": {
+      "$ref": "#/$defs/step_status"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/command_result"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact_ref"
+      }
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "step_name": {
+      "type": "string",
+      "enum": ["doc_scan", "static_check", "build", "test", "sample"]
+    },
+    "step_status": {
+      "type": "string",
+      "enum": ["pending", "running", "success", "failed", "partial_success", "not_run", "skipped", "unknown", "cancelled", "timeout"]
+    },
+    "command_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "exit_code", "duration_seconds"],
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "log_ref": {
+          "$ref": "#/$defs/artifact_ref"
+        }
+      }
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "type", "name", "uri"],
+      "properties": {
+        "schema_version": {
+          "const": "ttfhw.artifact_ref.v1"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["log", "report", "archive", "binary", "directory", "other"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "content_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
