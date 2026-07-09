@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.ttfhw.dev/run-report.v1.schema.json",
+  "title": "RunReport",
+  "description": "Normalized per-repository report produced by the data pipeline.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "repo", "result", "duration_seconds", "steps", "artifact_refs"],
+  "properties": {
+    "schema_version": {
+      "const": "ttfhw.run_report.v1"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "repo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url", "ref"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall"],
+      "properties": {
+        "overall": {
+          "$ref": "#/$defs/canonical_status"
+        },
+        "doc_scan": {
+          "$ref": "#/$defs/canonical_status"
+        },
+        "static_check": {
+          "$ref": "#/$defs/canonical_status"
+        },
+        "build": {
+          "$ref": "#/$defs/canonical_status"
+        },
+        "test": {
+          "$ref": "#/$defs/canonical_status"
+        },
+        "sample": {
+          "$ref": "#/$defs/canonical_status"
+        }
+      }
+    },
+    "duration_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "steps": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/canonical_status"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/step_name"
+      }
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact_ref"
+      }
+    }
+  },
+  "$defs": {
+    "canonical_status": {
+      "type": "string",
+      "enum": ["success", "failed", "partial_success", "not_run", "skipped", "unknown"]
+    },
+    "step_name": {
+      "type": "string",
+      "enum": ["doc_scan", "static_check", "build", "test", "sample"]
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "type", "name", "uri"],
+      "properties": {
+        "schema_version": {
+          "const": "ttfhw.artifact_ref.v1"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["log", "report", "archive", "binary", "directory", "other"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "content_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

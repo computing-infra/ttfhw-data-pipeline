@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.ttfhw.dev/run-spec.v1.schema.json",
+  "title": "RunSpec",
+  "description": "Immutable verification request emitted by the control plane and consumed by the runner.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "repository", "profile", "execution", "output"],
+  "properties": {
+    "schema_version": {
+      "const": "ttfhw.run_spec.v1"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url", "ref"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "group": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["steps", "timeout_seconds"],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/step_name"
+          },
+          "uniqueItems": true
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "build_ratio": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executor"],
+      "properties": {
+        "executor": {
+          "type": "string",
+          "enum": ["local-docker", "remote-ssh", "kubernetes", "dry-run"]
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runner_labels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_base"],
+      "properties": {
+        "artifact_base": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "step_name": {
+      "type": "string",
+      "enum": ["doc_scan", "static_check", "build", "test", "sample"]
+    }
+  }
+}

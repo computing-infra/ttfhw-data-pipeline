@@ -54,3 +54,9 @@ repos:
         entry: python scripts/check_report_redaction.py
         language: system
         types_or: [json, yaml, markdown]
+      - id: contract-fixture-validation
+        name: contract fixture validation
+        entry: python scripts/validate_contract_fixtures.py
+        language: python
+        additional_dependencies: ["jsonschema==4.23.0"]
+        pass_filenames: false

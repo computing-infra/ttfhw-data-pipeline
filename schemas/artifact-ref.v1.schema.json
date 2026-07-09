@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.ttfhw.dev/artifact-ref.v1.schema.json",
+  "title": "ArtifactRef",
+  "description": "Reference to a log, binary, report, or derived artifact without embedding the artifact content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "type", "name", "uri"],
+  "properties": {
+    "schema_version": {
+      "const": "ttfhw.artifact_ref.v1"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["log", "report", "archive", "binary", "directory", "other"]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uri": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "content_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "size_bytes": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "ttfhw.dashboard_index.v1",
+  "generated_at": "2026-07-09T12:00:00Z",
+  "run_id": "run_20260709_000001",
+  "summary": {
+    "total": 1,
+    "success": 1,
+    "failed": 0,
+    "partial_success": 0,
+    "not_run": 0,
+    "skipped": 0,
+    "unknown": 0
+  },
+  "repos": [
+    {
+      "name": "ubs-engine",
+      "group": "UBSCore",
+      "result": "success",
+      "build_status": "success",
+      "test_status": "partial_success",
+      "duration_seconds": 6000,
+      "report_url": "repos/ubs-engine.json"
+    }
+  ]
+}

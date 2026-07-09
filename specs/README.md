@@ -29,6 +29,19 @@ Primary capabilities:
 - `archive-layout.md`
 - `dashboard-index.md`
 
+## Active Contract Schemas
+
+Executable schemas live in `schemas/`:
+
+- `artifact-ref.v1.schema.json`
+- `run-spec.v1.schema.json`
+- `step-result.v1.schema.json`
+- `run-report.v1.schema.json`
+- `dashboard-index.v1.schema.json`
+
+Valid examples live in `fixtures/contracts/valid/` and are checked by
+`scripts/validate_contract_fixtures.py`.
+
 ## Required Workflow Specs
 
 - `workflows/ai-development-workflow.md`
